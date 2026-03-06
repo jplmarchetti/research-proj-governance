@@ -4,6 +4,42 @@ This repository shares the scripts and data sets used in the following academic 
 
 * [Understanding Blockchain Governance: Analyzing Decentralized Voting to Amend DeFi Smart Contracts](./papers/messias25-governance.pdf). Johnnatan Messias, Vabuk Pahari, Balakrishnan Chandrasekaran, Krishna P. Gummadi, and Patrick Loiseau. 2025
 
+## Dataset Relevant Structure
+```mermaid
+erDiagram
+    EVENTS {
+        string id PK
+        string slug UK
+        string title
+        str startDate
+        str endDate
+        list markets "Nested structural data"
+    }
+
+    MARKETS {
+        string id PK
+        string conditionId UK
+        string slug
+        string question
+        list outcomes
+        list events "Nested structural data"
+    }
+
+    TRADES {
+        string transactionHash PK
+        string conditionId FK
+        string eventSlug FK
+        string proxyWallet
+        string side
+        float price
+        float size
+        int timestamp
+    }
+
+    EVENTS ||--o{ MARKETS : "contains (via nested lists)"
+    MARKETS ||--o{ TRADES : "receives (via conditionId)"
+    EVENTS ||--o{ TRADES : "groups (via eventSlug)"
+```
 
 ## Jupyter Notebook and code
 To enable scientific reproducibility of our results we make our **scrips and data set are available for download [./notebook/](./notebook/)** 📥.
